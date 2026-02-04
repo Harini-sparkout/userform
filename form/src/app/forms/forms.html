@@ -1,0 +1,59 @@
+<section [formGroup]="userDetails">
+   <div>
+    <label>Name</label>
+    <input type="text" formControlName="name">
+    @let name = userDetails.controls.name;
+    @if((name.errors && name.dirty) || (name.errors && submitted)){
+       @if(name.errors['required']){
+          <p>Name is required</p>
+        }
+        @if(name.errors['minlength']){
+          <p>Minimum length is 5</p>
+        }
+        @if(name.errors['maxlength']){
+          <p>Maximum length is 10</p>
+        }
+      }
+  </div>
+  <div>
+    <label>Age</label>
+    <input type="number" formControlName="age">
+    @let age = userDetails.controls.age;
+    @if((age.errors && age.dirty)||(age.errors && submitted)){
+      @if(age.errors['required']){
+          <p>Age is required</p>
+        }
+        @if(age.errors['min']){
+          <p>Minimum age is 18</p>
+        }
+        @if(age.errors['max']){
+          <p>Maximum age is 60</p>
+        }
+     
+    }
+  </div>
+  <div>
+    <label>Gender</label>
+    <select formControlName="gender">
+      <option value="">Select gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+    @let gender = userDetails.controls.gender;
+    @if((gender.errors && gender.dirty) || (gender.errors && submitted)){
+     @if(gender.errors['required']){
+          <p>Gender is required</p>
+        }
+      }
+  </div>
+<button (click)="submit()">Submit</button>
+</section>
+<p>Value:{{userDetails.value|json}}</p>
+<p>Valid:{{userDetails.valid}}</p>
+<p>Dirty:{{userDetails.dirty }}</p>
+<p>Touched:{{userDetails.touched}}</p>
+<p>Untouched:{{userDetails.untouched}}</p>
+<p>Status:{{userDetails.status}}</p>
+<p>Enabled:{{userDetails.enabled}}</p>
+<p>Disabled:{{userDetails.disabled}}</p>
+<p>Errors:{{userDetails.errors|json}}</p>
